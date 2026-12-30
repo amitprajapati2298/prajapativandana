@@ -1,6 +1,7 @@
 /* ==========================================================================
    Vandana Prajapati — Interactive Enhancements
-   Theme toggle, mobile nav, scroll spy, project filter, copy email, reveals
+   Theme toggle (light-first default), scroll progress bar, mobile nav,
+   scroll spy, project filter, copy email, reveals
    ========================================================================== */
 
 (function () {
@@ -9,12 +10,10 @@
   const root = document.documentElement;
   const THEME_KEY = "vp_theme";
 
-  // Apply persisted or preferred theme immediately
+  // Light-first default matching amitprajapati.vercel.app; opt-in dark mode
   function initTheme() {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved === "dark" || saved === "light") {
-      root.setAttribute("data-theme", saved);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (saved === "dark") {
       root.setAttribute("data-theme", "dark");
     } else {
       root.setAttribute("data-theme", "light");
@@ -32,6 +31,19 @@
       btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
     });
   });
+
+  // Scroll progress bar
+  const progressBar = document.getElementById("scrollProgress");
+  if (progressBar) {
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
 
   // Mobile navigation drawer
   const mobileToggle = document.querySelector("[data-mobile-toggle]");
